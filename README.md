@@ -1,12 +1,28 @@
 # View Once
 
-Self-hosted Laravel app for single-use notes and timed group chats. Readers can exchange text, images and microphone recordings. The image gallery loads thumbnails first and requests originals on demand.
+[![View Once checks](https://github.com/glofora/view-once/actions/workflows/checks.yml/badge.svg)](https://github.com/glofora/view-once/actions/workflows/checks.yml) · [MIT license](LICENSE) · [Security guide](SECURITY.md)
 
-## Before you share a link
+Share a note that opens once, or start a group chat that closes at a time you choose. View Once runs on your own Laravel server. Recipients open a link in their browser.
 
-The server processes plaintext and encrypts stored message content. It can read messages. This project does **not** provide end-to-end encryption, verified identities, guaranteed erasure or protection from a malicious host. Use a trusted server and HTTPS. See [SECURITY.md](SECURITY.md).
+## From a draft to a single reveal
 
-A View Once link closes when the note is revealed. The reader's session has up to ten minutes to open or download media. A timed link supports multiple participants until the selected deadline. Expiry blocks access. The scheduler and subsequent visits trigger cleanup, so storage may outlast the deadline. A recipient can keep copies.
+| 1. Write the note | 2. Open the link | 3. Reveal the message |
+| :---: | :---: | :---: |
+| ![A note about meeting for stargazing in the message composer](docs/images/compose.png) | ![The recipient sees a warning before revealing the note](docs/images/preview.png) | ![The revealed note with the meeting details](docs/images/read.png) |
+
+Opening the link shows a warning. **Revealing the message closes the link.** If you send photos or a voice recording, the reader has up to ten minutes in that session to open or download the media.
+
+## Choose how to share
+
+- **View Once** works well for a one-way handoff. Write a message, optionally add a password, and send the generated link. Share the password through a separate channel.
+- **Timed chat** lets several people exchange messages until the deadline. Use it when you need replies, such as coordinating a meetup.
+- **Photos and voice** work in both modes. A grouped gallery loads thumbnails first and fetches originals on demand. Record a voice message with the microphone.
+
+## Privacy and limits
+
+Anyone with the link and any required password can open the message. A display name does not verify someone's identity. Recipients can save copies.
+
+The server processes plaintext and encrypts stored message content. **There is no end-to-end encryption.** Use a trusted host and HTTPS. Expiry blocks access, while scheduled cleanup and later visits remove expired data. Storage can outlast the deadline. See [SECURITY.md](SECURITY.md) for the full security model.
 
 ## Local setup
 
