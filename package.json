@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "node scripts/assets.mjs && tailwindcss -i resources/css/community.css -o public/build/community.css --minify",
+        "build": "node scripts/assets.mjs && tailwindcss -i resources/css/community.css -o public/build/community.css --minify && node scripts/normalize-css.mjs",
         "dev": "npm run build"
     },
     "devDependencies": {
