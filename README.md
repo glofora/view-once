@@ -4,6 +4,8 @@
 
 Share a note that opens once, or start a group chat that closes at a time you choose. View Once runs on your own Laravel server. Recipients open a link in their browser.
 
+**[Try the live demo](https://viewonce.glofora.com)**
+
 ## From a draft to a single reveal
 
 | 1. Write the note | 2. Open the link | 3. Reveal the message |
