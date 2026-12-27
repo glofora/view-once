@@ -3,15 +3,16 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "node scripts/assets.mjs && tailwindcss -i resources/css/community.css -o public/build/community.css --content \"./resources/views/**/*.blade.php,./public/pwa.js\" --minify",
+        "build": "node scripts/assets.mjs && tailwindcss -i resources/css/community.css -o public/build/community.css --minify",
         "dev": "npm run build"
     },
     "devDependencies": {
-        "tailwindcss": "^3.4.17",
+        "@tailwindcss/cli": "^4.3.5",
         "concurrently": "^10.1.0",
+        "dompurify": "3.5.2",
         "heic2any": "0.0.4",
-        "qrcodejs": "1.0.0",
         "marked": "18.4.4",
-        "dompurify": "3.5.2"
+        "qrcodejs": "1.0.0",
+        "tailwindcss": "^4.3.5"
     }
 }

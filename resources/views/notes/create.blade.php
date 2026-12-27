@@ -181,6 +181,8 @@
             </div>
         </a>
 
+        <x-source-link class="inline-flex mr-auto ml-3 h-8 px-2 text-[#0b141a]" />
+
         <div class="flex items-center gap-2">
             <button type="button" onclick="triggerPwaInstall()" class="pwa-install-btn hidden inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium bg-[#111b21] hover:bg-[#182229] text-[#e9edef] border border-[#e9edef]/[0.08] transition-colors duration-150 cursor-pointer" title="Install View Once Web App">
                 <svg class="w-4 h-4 text-[#00a884]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -234,6 +236,7 @@
 
                         <!-- Right: Action Icons -->
                         <div class="flex items-center gap-1 text-[#aebac1]">
+                            <x-source-link class="flex sm:hidden w-9 h-9 text-[#e9edef]" />
                             <button type="button" onclick="toggleMarkdownModal(true)" class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-[#2a3942] hover:text-[#e9edef] transition-colors duration-150 cursor-pointer" title="Formatting guide">
                                 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/>
