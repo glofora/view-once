@@ -1,14 +1,21 @@
 ![View Once — disappearing notes and timed group chats with photos and voice messages](docs/images/view-once-social.jpg)
 
-[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white&labelColor=18272F)](composer.json) [![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white&labelColor=18272F)](composer.json) [![GitHub stars](https://img.shields.io/github/stars/glofora/view-once?style=for-the-badge&logo=github&logoColor=white&labelColor=18272F&label=Stars&color=F4BF50)](https://github.com/glofora/view-once/stargazers) [![GitHub forks](https://img.shields.io/github/forks/glofora/view-once?style=for-the-badge&logo=github&logoColor=white&labelColor=18272F&label=Forks&color=00B894)](https://github.com/glofora/view-once/forks)
+<p align="center">
+  <a href="composer.json"><img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&amp;logo=php&amp;logoColor=white&amp;labelColor=18272F"></a>
+  <a href="composer.json"><img alt="Laravel 13" src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&amp;logo=laravel&amp;logoColor=white&amp;labelColor=18272F"></a>
+  <a href="https://github.com/glofora/view-once/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/glofora/view-once?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=18272F&amp;label=Stars&amp;color=F4BF50"></a>
+  <a href="https://github.com/glofora/view-once/forks"><img alt="GitHub forks" src="https://img.shields.io/github/forks/glofora/view-once?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=18272F&amp;label=Forks&amp;color=00B894"></a>
+</p>
+
+<p align="center">
+  <a href="https://viewonce.glofora.com"><img src="https://img.shields.io/badge/%E2%96%B6%20%20Try%20the%20live%20demo-007F69?style=for-the-badge" height="40" alt="Try the live demo"></a>
+</p>
 
 # View Once
 
 [![View Once checks](https://github.com/glofora/view-once/actions/workflows/checks.yml/badge.svg)](https://github.com/glofora/view-once/actions/workflows/checks.yml) · [MIT license](LICENSE) · [Security guide](SECURITY.md)
 
 Share a note that opens once, or start a group chat that closes at a time you choose. View Once runs on your own Laravel server. Recipients open a link in their browser.
-
-**[Try the live demo](https://viewonce.glofora.com)**
 
 ## From a draft to a single reveal
 
