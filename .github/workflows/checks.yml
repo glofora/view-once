@@ -40,6 +40,11 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm audit
       - run: npm run build
-      - run: git diff --exit-code --stat -- public/build
+      - name: Verify generated assets
+        run: |
+          if ! git diff --exit-code --stat -- public/build; then
+            diff -u <(git show HEAD:public/build/community.css | sed 's/}/}\n/g') <(sed 's/}/}\n/g' public/build/community.css) | head -80
+            exit 1
+          fi
       - run: php artisan test
       - run: node --test tests/chat-notifications.test.mjs
