@@ -1,0 +1,9 @@
+View Once — Disappearing notes and timed chats
+
+Share a single-use link or open a timed chat with images, recorded voice notes, reactions and read receipts.
+
+• View Once links close on first reveal. The reader can download media for up to ten minutes.
+• Timed chats expire after one minute, one hour, one day, seven days or thirty days.
+• Up to 30 images or recorded voice notes per send, 16 MB each, subject to server limits.
+
+The server can read messages. Use a host you trust. Expiry blocks access and later visits trigger cleanup. Recipients can keep copies.

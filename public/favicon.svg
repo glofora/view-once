@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="waGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00a884"/>
+      <stop offset="100%" stop-color="#008069"/>
+    </linearGradient>
+  </defs>
+  <!-- WhatsApp Green Background Squircle -->
+  <rect width="32" height="32" rx="8" fill="url(#waGreen)"/>
+
+  <!-- Lock Shackle -->
+  <path d="M12 13V9.5a4 4 0 0 1 8 0V13" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Lock Body -->
+  <rect x="8.5" y="13" width="15" height="11" rx="2.5" fill="#ffffff"/>
+
+  <!-- View Once '1' inside Lock Body -->
+  <path d="M15 17.2l1-0.7v5.5m-2 0h4" fill="none" stroke="#005c4b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- View Once Badge Indicator on Top-Right -->
+  <circle cx="23.5" cy="8.5" r="4.5" fill="#111b21" stroke="#00a884" stroke-width="1.2"/>
+  <text x="23.5" y="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="6.5" font-weight="900" fill="#00a884" text-anchor="middle">1</text>
+</svg>

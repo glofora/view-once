@@ -1,0 +1,65 @@
+# View Once
+
+Self-hosted Laravel app for single-use notes and timed group chats. Readers can exchange text, images and microphone recordings. The image gallery loads thumbnails first and requests originals on demand.
+
+## Before you share a link
+
+The server processes plaintext and encrypts stored message content. It can read messages. This project does **not** provide end-to-end encryption, verified identities, guaranteed erasure or protection from a malicious host. Use a trusted server and HTTPS. See [SECURITY.md](SECURITY.md).
+
+A View Once link closes when the note is revealed. The reader's session has up to ten minutes to open or download media. A timed link supports multiple participants until the selected deadline. Expiry blocks access. The scheduler and subsequent visits trigger cleanup, so storage may outlast the deadline. A recipient can keep copies.
+
+## Local setup
+
+Use PHP 8.4 with GD, OpenSSL, Fileinfo, mbstring, PDO SQLite and the usual Laravel extensions, Composer 2, Node.js 24 and npm. Start with an empty SQLite database. The following commands use a POSIX shell.
+
+```sh
+git clone https://github.com/glofora/view-once.git
+cd view-once
+cp .env.example .env
+composer install
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate
+npm ci --ignore-scripts
+npm run build
+php artisan serve
+```
+
+Open http://127.0.0.1:8000. The asset build compiles Tailwind CSS and copies browser libraries to public/build. Run it again after changing templates. No external script CDN is required.
+
+## Updating an existing installation
+
+The repository includes compiled CSS and browser scripts in public/build. Deploy the entire public directory. No Node.js installation is needed on the web host. Clear old decrypted message caches in the dedicated application cache, invalidate existing sessions and enable SESSION_ENCRYPT before reopening. Readers of password-protected timed chats must unlock again. Do not regenerate APP_KEY on an existing installation.
+
+## Deployment
+
+- Serve only the **public/** directory. Deny direct access to source files, dotfiles, storage and backups. Keep storage and bootstrap/cache writable by the service account.
+- Set APP_ENV=production, APP_DEBUG=false, APP_URL to the HTTPS origin, SESSION_SECURE_COOKIE=true and SESSION_ENCRYPT=true. Generate an independent APP_KEY once per installation and protect it. Never use a production database for tests.
+- Use a dedicated database, session store and cache namespace. Configure mail only if needed. Leave YINK_API_KEY empty to avoid sending secret links to a URL shortener.
+- When changing frontend files, rebuild with the locked dependencies and commit public/build. Deploy with `composer install --no-dev --optimize-autoloader`, `php artisan migrate --force` and `php artisan optimize`. Test the installation with synthetic messages first.
+- Redact note URLs, message bodies, passwords and session identifiers from logs and monitoring. Set upload limits, rate limits, backup retention and access controls at the host.
+
+## Media and scheduled cleanup
+
+Each upload allows at most 30 files, 16 MiB per file, 64 MiB combined and 48 megapixels per image. PHP and web server limits can be lower. The app limits processing to 128 MiB per IP per minute across uploads. Configure the web server to limit incoming bodies before PHP and use a shared cache on multiple servers.
+
+Run Laravel's scheduler every minute for cleanup without traffic. Configure one cron entry for the installation. Replace the project path and PHP binary with your host's values.
+
+```cron
+* * * * * cd /path/to/project && /opt/alt/php84/usr/bin/php artisan schedule:run
+```
+
+Check registration with `php artisan schedule:list`. Run `php artisan notes:purge-expired` to clean up expired records directly. Access deadlines are enforced separately from physical deletion. Keep session and cache storage private. Changes to session identity invalidate moderation rights from older builds, so let existing timed rooms expire before upgrading if their owners still need access.
+
+## Verification
+
+```sh
+composer audit --locked
+npm audit
+php artisan test
+node --test tests/chat-notifications.test.mjs
+```
+
+## License
+
+[MIT](LICENSE). Third-party packages retain their respective licenses. Review the bundled libraries and their notices before redistributing built assets.

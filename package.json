@@ -1,0 +1,17 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node scripts/assets.mjs && tailwindcss -i resources/css/community.css -o public/build/community.css --content \"./resources/views/**/*.blade.php,./public/pwa.js\" --minify",
+        "dev": "npm run build"
+    },
+    "devDependencies": {
+        "tailwindcss": "^3.4.17",
+        "concurrently": "^9.0.1",
+        "heic2any": "0.0.4",
+        "qrcodejs": "1.0.0",
+        "marked": "18.4.4",
+        "dompurify": "3.5.2"
+    }
+}

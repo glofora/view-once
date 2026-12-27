@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /n/
+Allow: /$
+Allow: /terms
+
+Sitemap: /sitemap.xml
