@@ -18,6 +18,12 @@ Opening the link shows a warning. **Revealing the message closes the link.** If 
 - **Timed chat** lets several people exchange messages until the deadline. Use it when you need replies, such as coordinating a meetup.
 - **Photos and voice** work in both modes. A grouped gallery loads thumbnails first and fetches originals on demand. Record a voice message with the microphone.
 
+## Inside a timed chat
+
+| Private group chat | Image gallery | Voice message player |
+| :---: | :---: | :---: |
+| ![Three people planning a stargazing trip with the shared countdown above their messages](docs/images/group-chat.png) | ![Four illustrated landscapes grouped in a two-by-two image gallery](docs/images/gallery.png) | ![A voice message playing with a waveform, elapsed time and playback speed control](docs/images/audio-player.png) |
+
 ## Privacy and limits
 
 Anyone with the link and any required password can open the message. A display name does not verify someone's identity. Recipients can save copies.
