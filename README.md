@@ -11,11 +11,11 @@
   <a href="https://viewonce.glofora.com"><img src="https://img.shields.io/badge/%E2%96%B6%20%20Try%20the%20live%20demo-007F69?style=for-the-badge" height="40" alt="Try the live demo"></a>
 </p>
 
-# View Once
+<h1 align="center">View Once</h1>
 
 [![View Once checks](https://github.com/glofora/view-once/actions/workflows/checks.yml/badge.svg)](https://github.com/glofora/view-once/actions/workflows/checks.yml) · [MIT license](LICENSE) · [Security guide](SECURITY.md)
 
-Share a note that opens once, or start a group chat that closes at a time you choose. View Once runs on your own Laravel server. Recipients open a link in their browser.
+<p align="center">Share a note that opens once, or start a group chat that closes at a time you choose. View Once runs on your own Laravel server. Recipients open a link in their browser.</p>
 
 ## From a draft to a single reveal
 
