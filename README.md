@@ -27,6 +27,10 @@ Opening the link shows a warning. **Revealing the message closes the link.** If 
 
 ## Choose how to share
 
+| Desktop composer | Privacy and expiration settings |
+| :---: | :---: |
+| ![A draft with formatting, attachment and send controls](docs/images/desktop.png) | ![Settings panel with the disappearing timer and optional password](docs/images/settings.png) |
+
 - **View Once** works well for a one-way handoff. Write a message, optionally add a password, and send the generated link. Share the password through a separate channel.
 - **Timed chat** lets several people exchange messages until the deadline. Use it when you need replies, such as coordinating a meetup.
 - **Photos and voice** work in both modes. A grouped gallery loads thumbnails first and fetches originals on demand. Record a voice message with the microphone.
