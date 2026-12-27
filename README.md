@@ -1,5 +1,7 @@
 ![View Once — disappearing notes and timed group chats with photos and voice messages](docs/images/view-once-social.jpg)
 
+[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white&labelColor=18272F)](composer.json) [![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white&labelColor=18272F)](composer.json) [![GitHub stars](https://img.shields.io/github/stars/glofora/view-once?style=for-the-badge&logo=github&logoColor=white&labelColor=18272F&label=Stars&color=F4BF50)](https://github.com/glofora/view-once/stargazers) [![GitHub forks](https://img.shields.io/github/forks/glofora/view-once?style=for-the-badge&logo=github&logoColor=white&labelColor=18272F&label=Forks&color=00B894)](https://github.com/glofora/view-once/forks)
+
 # View Once
 
 [![View Once checks](https://github.com/glofora/view-once/actions/workflows/checks.yml/badge.svg)](https://github.com/glofora/view-once/actions/workflows/checks.yml) · [MIT license](LICENSE) · [Security guide](SECURITY.md)
