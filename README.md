@@ -1,3 +1,5 @@
+![View Once — disappearing notes and timed group chats with photos and voice messages](docs/images/view-once-social.jpg)
+
 # View Once
 
 [![View Once checks](https://github.com/glofora/view-once/actions/workflows/checks.yml/badge.svg)](https://github.com/glofora/view-once/actions/workflows/checks.yml) · [MIT license](LICENSE) · [Security guide](SECURITY.md)
