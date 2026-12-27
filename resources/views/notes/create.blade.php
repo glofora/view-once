@@ -227,8 +227,6 @@
                                 <span class="text-xs text-[#8696a0] flex items-center gap-1.5 leading-tight mt-0.5 truncate">
                                     <span id="pillExpiration">Destroys after reading</span>
                                     <span id="pillPassword" class="text-xs hidden"></span>
-                                    <span class="text-[#8696a0]/50">•</span>
-                                    <span class="text-[#00a884] group-hover:underline font-medium">Settings</span>
                                 </span>
                             </div>
                         </div>
@@ -581,37 +579,27 @@
                         </div>
                     </div>
 
-                    <!-- Security & View Once Notice Banner -->
+                    <!-- Security notice and keyboard shortcuts -->
                     <div class="px-4 py-3 bg-[#202c33] border-t border-[#e9edef]/[0.08] select-none text-center">
-                        <div onclick="toggleWaOptions(true)" class="max-w-2xl mx-auto bg-[#182229] hover:bg-[#1c2830] border border-[#ffd279]/20 hover:border-[#ffd279]/35 rounded-xl px-4 py-2.5 transition-colors duration-150 cursor-pointer text-center">
+                        <div class="max-w-2xl mx-auto bg-[#182229] border border-[#ffd279]/20 rounded-xl px-4 py-2 text-center">
                             <div class="flex items-center justify-center gap-2 text-[#ffd279] text-xs font-medium leading-tight">
                                 <svg class="w-3.5 h-3.5 text-[#ffd279] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
                                 </svg>
-                                <span>The server can read messages. View Once links close on first reveal.</span>
+                                <span>The server can read messages.</span>
                             </div>
-
-                            <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mt-1.5 text-xs text-[#8696a0] leading-tight">
-                                <span>Timer: <strong id="welcomeExpBadge" class="text-[#ffd279] font-medium">Delete on read (View Once)</strong></span>
-                                <span class="text-[#8696a0]/40">•</span>
-                                <span>Password: <strong id="welcomePwdBadge" class="text-[#8696a0] font-normal">Off</strong></span>
-                                <span class="text-[#8696a0]/40">•</span>
+                            <button type="button" onclick="toggleWaOptions(true)" class="block mx-auto py-1 text-xs text-[#00a884] font-medium hover:underline cursor-pointer">Settings</button>
+                            <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-[#8696a0] leading-tight">
                                 <span class="inline-flex items-center gap-1">
                                     <kbd class="px-1.5 py-0.5 rounded bg-[#111b21] border border-[#e9edef]/[0.08] text-[11px] text-[#aebac1] font-mono">Enter</kbd>
-                                    <span>line</span>
+                                    <span>new line</span>
                                 </span>
                                 <span class="text-[#8696a0]/40">•</span>
                                 <span class="inline-flex items-center gap-1">
                                     <kbd class="px-1.5 py-0.5 rounded bg-[#111b21] border border-[#e9edef]/[0.08] text-[11px] text-[#aebac1] font-mono">Ctrl+Enter</kbd>
                                     <span>send</span>
                                 </span>
-                                <span class="text-[#8696a0]/40">•</span>
-                                <span class="text-[#00a884] font-medium hover:underline inline-flex items-center gap-0.5">
-                                    <span>Settings</span>
-                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
-                                </span>
                             </div>
-                            <span id="welcomeMsgTime" class="hidden"></span>
                         </div>
                     </div>
 
@@ -1359,8 +1347,6 @@
             const badge = document.getElementById('waOptionsBadge');
             const customBadge = document.getElementById('waCustomBadge');
             const waExpValue = document.getElementById('waExpValue');
-            const welcomeExpBadge = document.getElementById('welcomeExpBadge');
-            const welcomePwdBadge = document.getElementById('welcomePwdBadge');
 
             if (exp && pillExp) {
                 const map = {
@@ -1372,18 +1358,6 @@
                     '30d': 'Destroys in 30 days'
                 };
                 pillExp.textContent = map[exp.value] || 'Destroys after reading';
-            }
-
-            if (exp && welcomeExpBadge) {
-                const welcomeMap = {
-                    'read': 'Delete on read (View Once)',
-                    '1m': '1 minute',
-                    '1h': '1 hour',
-                    '24h': '24 hours',
-                    '7d': '7 days',
-                    '30d': '30 days'
-                };
-                welcomeExpBadge.textContent = welcomeMap[exp.value] || 'Delete on read (View Once)';
             }
 
             if (exp && waExpValue) {
@@ -1408,16 +1382,6 @@
                 } else {
                     pillPwd.textContent = '';
                     pillPwd.classList.add('hidden');
-                }
-            }
-
-            if (pwd && welcomePwdBadge) {
-                if (pwd.value.trim().length > 0) {
-                    welcomePwdBadge.textContent = 'Active';
-                    welcomePwdBadge.className = 'text-[#00a884] font-medium';
-                } else {
-                    welcomePwdBadge.textContent = 'Off';
-                    welcomePwdBadge.className = 'text-[#8696a0] font-normal';
                 }
             }
 
@@ -1455,8 +1419,6 @@
             const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             const timeEl = document.getElementById('waCurrentTime');
             if (timeEl) timeEl.textContent = timeStr;
-            const welcomeTimeEl = document.getElementById('welcomeMsgTime');
-            if (welcomeTimeEl) welcomeTimeEl.textContent = timeStr;
         }
 
         function toggleAccordion() {
