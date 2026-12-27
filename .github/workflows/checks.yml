@@ -13,7 +13,7 @@ jobs:
       CACHE_STORE: array
       MAIL_MAILER: array
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 0
